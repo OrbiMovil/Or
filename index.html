@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orbimóvil - Transporte Universitario Cartagena</title>
+    <!-- Fuente: Source Sans 3 de Google Fonts --><link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <!-- Iconos: FontAwesome (CDN) --><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- VARIABLES CSS (Paleta de Colores) --- */
+        :root {
+            /* AZUL CORPORATIVO ACTUALIZADO: Más oscuro y profundo */
+            --color-primary: #0D3B54;      
+            --color-secondary: #69c1b8;    /* Turquesa/Aqua moderno */
+            --color-accent: #e53948;       /* Rojo para llamadas a la acción */
+            --color-highlight: #f7b52e;    /* Amarillo para destacar */
+            --color-white: #ffffff;
+            --color-light-bg: #f4f8fb;     /* Fondo suave */
+            --text-dark: #1a2b36;
+            --text-light: #5f7d8e;
+            --shadow: 0 4px 15px rgba(13, 59, 84, 0.1); /* Sombra ajustada al nuevo color */
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        /* --- RESET BÁSICO --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans 3', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--color-light-bg);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+
+        /* --- COMPONENTES UI --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--color-accent);
+            color: var(--color-white);
+            box-shadow: 0 4px 10px rgba(229, 57, 72, 0.3);
+        }
+
+        .btn-primary:hover {
+            background-color: #c92b3a;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--color-white);
+            color: var(--color-white);
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background: var(--color-white);
+            color: var(--color-primary);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--color-primary);
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .section-title p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            background-color: var(--color-primary);
+            height: 80px;
+            display: flex;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .navbar-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--color-white);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: var(--color-secondary);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-link {
+            color: rgba(255,255,255,0.9);
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .nav-link:hover {
+            color: var(--color-secondary);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 90vh;
+            /* Degradado ajustado para el nuevo azul oscuro */
+            background: linear-gradient(135deg, rgba(13, 59, 84, 0.92), rgba(105, 193, 184, 0.82)), 
+                        url('https://iili.io/fKdSgsI.png'); /* Imagen de fondo */
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--color-white);
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 0 20px;
+            animation: fadeIn Up 1s ease;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+        }
+
+        /* --- ABOUT SECTION --- */
+        .about {
+            padding: 5rem 0;
+            background-color: var(--color-white);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            color: var(--color-primary);
+            margin-bottom: 1rem;
+        }
+
+        .about-text p {
+            margin-bottom: 1rem;
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        .about-image {
+            display: flex;
+            justify-content: center; /* Centrar la imagen dentro de su contenedor */
+            align-items: center;
+            height: 100%;
+        }
+
+        .about-image img {
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            width: 100%;
+            max-width: 500px; /* Tamaño máximo para el logo */
+            height: auto;
+            object-fit: contain; /* Para asegurar que la imagen completa se vea */
+        }
+
+        /* --- FEATURES SECTION --- */
+        .features {
+            padding: 5rem 0;
+            background-color: var(--color-light-bg);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: var(--color-white);
+            padding: 2.5rem;
+            border-radius: var(--radius);
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--color-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-card h4 {
+            color: var(--color-primary);
+            margin-bottom: 1rem;
+            font-size: 1.25rem;
+        }
+
+        .feature-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* --- BENEFITS SECTION --- */
+        .benefits {
+            padding: 5rem 0;
+            background-color: var(--color-white);
+        }
+
+        .benefits-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .benefit-col {
+            flex: 1;
+            min-width: 300px;
+            padding: 2rem;
+            border-radius: var(--radius);
+            background-color: #f8fbfd;
+            border: 1px solid #e1e8ed;
+        }
+
+        .benefit-col h3 {
+            color: var(--color-primary);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .benefit-list li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-dark);
+        }
+
+        .benefit-list i {
+            color: var(--color-highlight);
+        }
+
+        /* --- COMPARISON TABLE --- */
+        .comparison {
+            padding: 5rem 0;
+            background: linear-gradient(to bottom, var(--color-light-bg) 0%, #eef6f9 100%);
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            background: white;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        th, td {
+            padding: 1.2rem;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background-color: var(--color-primary);
+            color: white;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        /* Columna de Orbimóvil destacada */
+        th:last-child {
+            background-color: var(--color-secondary);
+        }
+        
+        td:last-child {
+            background-color: #f0fbfb;
+            font-weight: 700;
+            color: var(--color-primary);
+            border-bottom: 1px solid #dcefee;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .icon-check { color: #2ecc71; }
+        .icon-cross { color: #e74c3c; }
+        .icon-meh { color: #f1c40f; }
+
+        /* --- PRICING SECTION --- */
+        .pricing {
+            padding: 5rem 0;
+            background-color: var(--color-white);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            /* align-items: start;  <-- ELIMINADO para que tengan el mismo tamaño (altura) */
+        }
+
+        .pricing-card {
+            background: var(--color-white);
+            border: 1px solid #eee;
+            border-radius: var(--radius);
+            padding: 2.5rem;
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            /* Añadido para asegurar consistencia */
+            display: flex;
+            flex-direction: column;
+            height: 100%; 
+        }
+
+        .pricing-card.popular {
+            border: 2px solid var(--color-secondary);
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(105, 193, 184, 0.2);
+            z-index: 2;
+        }
+
+        .badge {
+            background-color: var(--color-highlight);
+            color: var(--color-primary);
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            transform: rotate(45deg);
+            padding: 5px 40px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .pricing-card h3 {
+            color: var(--color-primary);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .price {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .price span {
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--text-light);
+        }
+
+        .features-list {
+            margin: 2rem 0;
+            text-align: left;
+        }
+
+        .features-list li {
+            margin-bottom: 0.8rem;
+            font-size: 0.95rem;
+            color: var(--text-light);
+        }
+
+        .features-list i {
+            color: var(--color-secondary);
+            margin-right: 8px;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            padding: 3rem 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-col h4 {
+            color: var(--color-secondary);
+            margin-bottom: 1.2rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-col p, .footer-col a {
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 0.8rem;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .footer-col a:hover {
+            color: var(--color-white);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icons a {
+            font-size: 1.2rem;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .social-icons a:hover {
+            background: var(--color-secondary);
+            color: var(--color-white);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.5);
+        }
+
+        /* --- RESPONSIVE MEDIA QUERIES --- */
+        @media (max-width: 768px) {
+            .navbar-container { padding: 0 15px; }
+            
+            .hamburger { display: block; }
+            
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 80px;
+                flex-direction: column;
+                background-color: var(--color-primary);
+                width: 100%;
+                height: calc(100vh - 80px);
+                text-align: center;
+                transition: 0.3s;
+                padding-top: 2rem;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-menu li { margin: 1.5rem 0; }
+
+            .hero h1 { font-size: 2.2rem; }
+            .hero p { font-size: 1.1rem; }
+            
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            .about-image { order: -1; } /* Imagen primero en móvil */
+            
+            .pricing-card.popular {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR --><header class="navbar">
+        <div class="navbar-container">
+            <a href="#" class="logo">
+                <i class="fas fa-bus-alt"></i>
+                Orbimóvil<span></span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="#inicio" class="nav-link">Inicio</a></li>
+                <li><a href="#que-es" class="nav-link">Nosotros</a></li>
+                <li><a href="#caracteristicas" class="nav-link">Características</a></li>
+                <li><a href="#precios" class="nav-link">Precios</a></li>
+                <li><a href="#contacto" class="nav-link">Contacto</a></li>
+            </ul>
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO --><section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1>Tu viaje a clase, sin estrés.</h1>
+            <p>Llega seguro, llega a tiempo. El transporte exclusivo para universitarios en Cartagena.</p>
+            <!-- Botón "Reserva tu viaje" eliminado --></div>
+    </section>
+
+    <!-- QUÉ ES ORBIMÓVIL --><section id="que-es" class="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-text">
+                    <h3>¿Qué es Orbimóvil?</h3>
+                    <p>Somos la primera solución de transporte diseñada específicamente para estudiantes universitarios en Cartagena. Entendemos que llegar a clase a tiempo y seguro no debería ser un lujo.</p>
+                    <p>Olvídate del caos del transporte público o la inseguridad del transporte informal. Orbimóvil te conecta con rutas definidas, conductores certificados y una experiencia cómoda con Wi-Fi a bordo para que aproveches cada minuto.</p>
+                    <div style="margin-top: 1.5rem;">
+                        <span style="color: var(--color-primary); font-weight: bold; display: block; margin-bottom: 5px;"><i class="fas fa-shield-alt" style="color: var(--color-secondary);"></i> Seguridad Garantizada</span>
+                        <span style="color: var(--color-primary); font-weight: bold; display: block;"><i class="fas fa-clock" style="color: var(--color-secondary);"></i> Puntualidad Académica</span>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <!-- Logo Orbimóvil insertado aquí --><img src="https://iili.io/fKdkjls.png" alt="Logo Orbimóvil: Movilidad Segura y Conectada para Cartagena">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CARACTERÍSTICAS --><section id="caracteristicas" class="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Características del Servicio</h2>
+                <p>Pensado para tu estilo de vida estudiantil</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-id-card feature-icon"></i>
+                    <h4>Conductores Certificados</h4>
+                    <p>Personal rigurosamente seleccionado y capacitado para brindarte la máxima seguridad.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-route feature-icon"></i>
+                    <h4>Rutas Seguras</h4>
+                    <p>Trazados optimizados para evitar zonas peligrosas y reducir tiempos de viaje.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-mobile-alt feature-icon"></i>
+                    <h4>App Móvil</h4>
+                    <p>Reserva tu asiento, sigue tu ruta en tiempo real y paga digitalmente sin efectivo.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-wifi feature-icon"></i>
+                    <h4>Conectividad</h4>
+                    <p>Wi-Fi de alta velocidad y puertos de carga USB en cada asiento. ¡Estudia mientras viajas!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BENEFICIOS --><section class="benefits">
+        <div class="container">
+            <div class="section-title">
+                <h2>¿Por qué elegirnos?</h2>
+            </div>
+            <div class="benefits-container">
+                <!-- Beneficios Funcionales --><div class="benefit-col">
+                    <h3><i class="fas fa-cogs"></i> Beneficios Funcionales</h3>
+                    <ul class="benefit-list">
+                        <li><i class="fas fa-check-circle"></i> Puntualidad para no perder clases.</li>
+                        <li><i class="fas fa-check-circle"></i> Ahorro comparado con taxis diarios.</li>
+                        <li><i class="fas fa-check-circle"></i> Control total de tus gastos de transporte.</li>
+                        <li><i class="fas fa-check-circle"></i> Aire acondicionado garantizado.</li>
+                    </ul>
+                </div>
+                <!-- Beneficios Emocionales --><div class="benefit-col" style="background-color: #fdfdfd; border-color: var(--color-secondary);">
+                    <h3><i class="fas fa-heart"></i> Beneficios Emocionales</h3>
+                    <ul class="benefit-list">
+                        <li><i class="fas fa-check-circle"></i> Tranquilidad para ti y tus padres.</li>
+                        <li><i class="fas fa-check-circle"></i> Comodidad sin empujones ni estrés.</li>
+                        <li><i class="fas fa-check-circle"></i> Confianza de viajar con compañeros.</li>
+                        <li><i class="fas fa-check-circle"></i> Tiempo para relajarte o repasar.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMPARATIVA --><section class="comparison">
+        <div class="container">
+            <div class="section-title">
+                <h2>Comparativa de Costos y Valor</h2>
+                <p>Analiza tus opciones en Cartagena</p>
+            </div>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Característica</th>
+                            <th>Transcaribe</th>
+                            <th>Mototaxi</th>
+                            <th>Taxi</th>
+                            <th>Orbimóvil</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Seguridad</td>
+                            <td><i class="fas fa-meh icon-meh"></i> Media</td>
+                            <td><i class="fas fa-times icon-cross"></i> Baja</td>
+                            <td><i class="fas fa-check icon-check"></i> Alta</td>
+                            <td><i class="fas fa-shield-alt icon-check"></i> <strong>Premium</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Comodidad</td>
+                            <td><i class="fas fa-times icon-cross"></i> Baja (Lleno)</td>
+                            <td><i class="fas fa-times icon-cross"></i> Baja (Sol/Calor)</td>
+                            <td><i class="fas fa-check icon-check"></i> Alta</td>
+                            <td><i class="fas fa-star icon-check"></i> <strong>Alta + Wi-Fi</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Precio</td>
+                            <td>$3.000 (Económico)</td>
+                            <td>$4.000 - $6.000</td>
+                            <td>$10.000 - $15.000</td>
+                            <td><strong>$3.900 - $4.500</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Puntualidad</td>
+                            <td>Variable</td>
+                            <td>Alta</td>
+                            <td>Alta</td>
+                            <td><strong>Programada</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRECIOS --><section id="precios" class="pricing">
+        <div class="container">
+            <div class="section-title">
+                <h2>Planes y Precios</h2>
+                <p>Elige la opción que mejor se adapte a tu horario</p>
+            </div>
+            <div class="pricing-grid">
+                <!-- Plan Individual --><div class="pricing-card">
+                    <h3>Viaje Individual</h3>
+                    <div class="price">$3.900<span>/viaje</span></div>
+                    <p>Ideal para días esporádicos</p>
+                    <ul class="features-list">
+                        <li><i class="fas fa-check"></i> Reserva flexible</li>
+                        <li><i class="fas fa-check"></i> Pago digital</li>
+                        <li><i class="fas fa-check"></i> Wi-Fi a bordo</li>
+                    </ul>
+                    <!-- Botón eliminado --></div>
+
+                <!-- Plan Mensual (Destacado) --><div class="pricing-card popular">
+                    <div class="badge">Mejor Valor</div>
+                    <h3>Abono Mensual</h3>
+                    <div class="price">$90.000<span>/mes</span></div>
+                    <p>Ahorro máximo para estudiantes full-time</p>
+                    <ul class="features-list">
+                        <li><i class="fas fa-check"></i> <strong>Ahorras hasta un 25%</strong></li>
+                        <li><i class="fas fa-check"></i> Puesto reservado siempre</li>
+                        <li><i class="fas fa-check"></i> Prioridad en rutas</li>
+                        <li><i class="fas fa-check"></i> Beneficios exclusivos</li>
+                    </ul>
+                    <!-- Botón eliminado --></div>
+
+                <!-- Plan Semanal --><div class="pricing-card">
+                    <h3>Abono Semanal</h3>
+                    <div class="price">$25.000<span>/semana</span></div>
+                    <p>Control de gastos semanal</p>
+                    <ul class="features-list">
+                        <li><i class="fas fa-check"></i> Descuento moderado</li>
+                        <li><i class="fas fa-check"></i> Reserva por semana</li>
+                        <li><i class="fas fa-check"></i> Wi-Fi a bordo</li>
+                    </ul>
+                    <!-- Botón eliminado --></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER --><footer id="contacto">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Orbimóvil</h4>
+                    <p>Transformando la movilidad estudiantil en Cartagena. Seguro, económico y conectado.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Enlaces Rápidos</h4>
+                    <a href="#inicio">Inicio</a>
+                    <a href="#caracteristicas">Características</a>
+                    <a href="#precios">Planes</a>
+                    <a href="#">Términos y Condiciones</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Contacto</h4>
+                    <p><i class="fas fa-phone"></i> +57 304 6474915</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Cartagena, Colombia</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Síguenos</h4>
+                    <div class="social-icons">
+                        <!-- Solo Instagram con el enlace actualizado --><a href="https://www.instagram.com/orbimovill?utm_source=qr&igsh=N2Y3aGQzNmhkbmVu" target="_blank"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Orbimóvil. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPT --><script>
+        // Menú Hamburguesa para Móvil
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            // Cambiar icono de hamburguesa a X
+            const icon = hamburger.querySelector('i');
+            if (navMenu.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // Cerrar menú al hacer clic en un enlace
+        document.querySelectorAll('.nav-link').forEach(n => n.addEventListener('click', () => {
+            navMenu.classList.remove('active');
+            const icon = hamburger.querySelector('i');
+            icon.classList.remove('fa-times');
+            icon.classList.add('fa-bars');
+        }));
+
+        // Efecto de sombra en Navbar al hacer scroll
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.boxShadow = "0 4px 20px rgba(0,0,0,0.1)";
+            } else {
+                navbar.style.boxShadow = "0 2px 10px rgba(0,0,0,0.1)";
+            }
+        });
+
+        // Animación suave al hacer scroll (Smooth Scroll)
+        // Nota: CSS scroll-behavior: smooth ya lo maneja en la mayoría de navegadores modernos,
+        // pero esto asegura compatibilidad.
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
